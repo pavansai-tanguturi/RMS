@@ -10,12 +10,12 @@
 
 h1{
     position: absolute;
-    top: 30%;
+    top: 20%;
 }
 
 button{
     position: absolute;
-    bottom: 33%;
+    bottom: 20%;
     border-radius: 25px;
     width: 10%;
     height: 5%;
@@ -42,7 +42,7 @@ td{
 
 .container{
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     height: 100vh;
@@ -59,6 +59,28 @@ input{
     border: 1.5px solid;
     border-radius: 2px;
     max-width: 200px;
+}
+
+input[type="date"] {
+    padding: 5px;
+    margin-bottom: 15px;
+    border: 1.5px solid #753fbd;
+    border-radius: 4px;
+    max-width: 200px;
+    background-color: #fff;
+    color: #333;
+    font-size: 1em;
+    font-family: 'Poppins', sans-serif;
+    box-shadow: 0 1px 4px rgba(117, 63, 189, 0.08);
+    transition: border-color 0.2s;
+}
+input[type="date"]:focus {
+    border-color: #753fbd;
+    outline: none;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.5) sepia(1) saturate(5) hue-rotate(260deg);
+    cursor: pointer;
 }
 
 .box{
@@ -81,6 +103,19 @@ input{
 
 .yy{
     background-color: rgba(62, 165, 48, 0.507);
+}
+
+.description {
+    background: linear-gradient(90deg, #f3e9ff 0%, #e9f0ff 100%);
+    border-left: 5px solid #753fbd;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 1.08em;
+    color: #4b3c5e;
+    box-shadow: 0 2px 8px rgba(117, 63, 189, 0.07);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.5;
 }
 
 @media (max-width: 1024px) {
@@ -111,7 +146,7 @@ input{
     }
 
     h1{
-        top: 12%;
+        top: 15%;
         font-size: 1.1em;
     }
 
@@ -124,6 +159,8 @@ input{
         width: 100%;
         position: relative;
     }
+    .description {
+        font-size: 0.95em;
+        padding: 10px 8px;
+    }
 }
-
-

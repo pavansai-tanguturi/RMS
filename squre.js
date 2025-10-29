@@ -1,36 +1,55 @@
 
 function submit(){
-    let DD = document.querySelector("#date").value;
-    let MM = document.querySelector("#month").value;
-    let CC = document.querySelector("#century").value;
-    let YY = document.querySelector("#year").value;
-    const v = document.querySelector("input").value;
+    const dateInput = document.querySelector("#full-date").value;
+    let DD = "";
+    let MM = "";
+    let CC = "";
+    let YY = "";
+    if (dateInput) {
+        // dateInput format is yyyy-mm-dd
+        const [fullYear, month, day] = dateInput.split("-");
+        DD = day;
+        MM = month;
+        CC = fullYear.substring(0, 2); // first two digits
+        YY = fullYear.substring(2, 4); // last two digits
+    }
+    const v = dateInput;
     
     if(v!==""){
         if(DD>0 && DD<=31)
         {
             if(MM>0 && MM<=12)
             {
-                document.querySelector(".DD").innerHTML=DD;
-                document.querySelector(".MM").innerHTML=MM;
-                document.querySelector(".CC").innerHTML=CC;
-                document.querySelector(".YY").innerHTML=YY;
+                // Fill the table and collect values in a 2D array
+                let grid = [
+                    [parseInt(DD), parseInt(MM), parseInt(CC), parseInt(YY)],
+                    [parseInt(YY)+1, parseInt(CC)-1, parseInt(MM)-3, parseInt(DD)+3],
+                    [parseInt(MM)-2, parseInt(DD)+2, parseInt(YY)+2, parseInt(CC)-2],
+                    [parseInt(CC)+1, parseInt(YY)-1, parseInt(DD)+1, parseInt(MM)-1]
+                ];
 
-                document.querySelector(".e1").innerHTML = formatTwoDigits(parseInt(YY) + 1);
-                document.querySelector(".e2").innerHTML = formatTwoDigits(CC - 1);
-                document.querySelector(".e3").innerHTML = formatTwoDigits(MM - 3);
-                document.querySelector(".e4").innerHTML = formatTwoDigits(parseInt(DD) + 3);
+                // Update all cells
+                for(let i=0;i<4;i++){
+                    for(let j=0;j<4;j++){
+                        let val = grid[i][j];
+                        document.querySelector(`.cell-${i}-${j}`).innerHTML = formatTwoDigits(val);
+                    }
+                }
 
-                document.querySelector(".f1").innerHTML = formatTwoDigits(MM - 2);
-                document.querySelector(".f2").innerHTML = formatTwoDigits(parseInt(DD) + 2);
-                document.querySelector(".f3").innerHTML = formatTwoDigits(parseInt(YY) + 2);
-                document.querySelector(".f4").innerHTML = formatTwoDigits(CC - 2);
-
-                document.querySelector(".g1").innerHTML = formatTwoDigits(parseInt(CC) + 1);
-                document.querySelector(".g2").innerHTML = formatTwoDigits(YY - 1);
-                document.querySelector(".g3").innerHTML = formatTwoDigits(parseInt(DD) + 1);
-                document.querySelector(".g4").innerHTML = formatTwoDigits(MM - 1);
-                
+                // Row sums
+                for(let i=0;i<4;i++){
+                    let sum = grid[i].reduce((a,b)=>a+b,0);
+                    document.querySelector(`.sum-row-${i}`).innerHTML = sum;
+                }
+                // Column sums
+                for(let j=0;j<4;j++){
+                    let sum = 0;
+                    for(let i=0;i<4;i++) sum += grid[i][j];
+                    document.querySelector(`.sum-col-${j}`).innerHTML = sum;
+                }
+                // Total sum (all cells)
+                let total = grid.flat().reduce((a,b)=>a+b,0);
+                document.querySelector('.sum-total').innerHTML = total;
             }
             else{
                 clearAllFields();
@@ -48,32 +67,13 @@ function submit(){
 }
 
 function clearAllFields() {
-    const inputFields = document.querySelectorAll("input");
-    inputFields.forEach(field => {
-        field.value = null;
-    });
+    const inputField = document.querySelector("#full-date");
+    if (inputField) inputField.value = null;
 }
 
 function handleArrowKeys(event, nextFieldId, prevFieldId) {
-    const inputFields = document.querySelectorAll("input");
-    const currentIndex = Array.from(inputFields).indexOf(event.target);
-
-    if (event.key === "ArrowUp") {
-        event.preventDefault();
-        const previousIndex = currentIndex > 0 ? currentIndex - 1 : inputFields.length - 1;
-        inputFields[previousIndex].focus();
-    } else if (event.key === "ArrowDown") {
-        event.preventDefault();
-        const nextIndex = currentIndex < inputFields.length - 1 ? currentIndex + 1 : 0;
-        inputFields[nextIndex].focus();
-    } else if (event.key === "Enter") {
-        event.preventDefault();
-        if (nextFieldId) {
-            document.getElementById(nextFieldId).focus();
-        }
-    } else if (event.key === "Shift" && prevFieldId) {
-        document.getElementById(prevFieldId).focus();
-    }
+    // No arrow key navigation needed for single date input
+    return;
 }
 
 function formatTwoDigits(value) {

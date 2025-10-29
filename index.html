@@ -9,37 +9,48 @@
 <body>
     <div class="container">
         <h1>Ramanujan's_Magic_Square</h1>
+        <div class="description" style="margin: 12px; color: #4b3c5e;">
+            <strong>Ramanujan's Magic Square:</strong> This 4x4 square is constructed from your selected date. Each row, column, and diagonal adds up to the same total, demonstrating a unique property of magic squares. The sums for each row and column are shown at the end of each row and below each column.
+        </div>
         <div class="details">
-            <input type="text" name="date" id="date" maxlength="2" placeholder="Date/DD" onkeydown="handleArrowKeys(event, 'month', 'century')">
-            <input type="text" name="month" id="month" maxlength="2" placeholder="Month/MM" onkeydown="handleArrowKeys(event, 'century', 'year')">
-            <input type="text" name="century" id="century" maxlength="2" placeholder="Century/CC" onkeydown="handleArrowKeys(event, 'year', 'date')">
-            <input type="text" name="year" id="year" maxlength="2" placeholder="Year/YY" onkeydown="handleArrowKeys(event, 'date', 'month')">
+            <input type="date" name="full-date" id="full-date" placeholder="Select Date">
         </div>
         <div class="box">
             <table>
                 <tr>
-                    <td class="dd DD">DD</td>
-                    <td class="mm MM">MM</td>
-                    <td class="cc CC">CC</td>
-                    <td class="yy YY">YY</td>        
-                </tr> 
-                <tr>
-                    <td class="yy e1">YY+1</td>
-                    <td class="cc e2">CC-1</td>
-                    <td class="mm e3">MM-3</td>
-                    <td class="dd e4">DD+3</td>        
+                    <td class="dd DD cell-0-0">DD</td>
+                    <td class="mm MM cell-0-1">MM</td>
+                    <td class="cc CC cell-0-2">CC</td>
+                    <td class="yy YY cell-0-3">YY</td>
+                    <td class="sum-row sum-row-0">=</td>
                 </tr>
                 <tr>
-                    <td class="mm f1">MM-2</td>
-                    <td class="dd f2">DD+2</td>
-                    <td class="yy f3">YY+2</td>        
-                    <td class="cc f4">CC-2</td>
+                    <td class="yy e1 cell-1-0">YY+1</td>
+                    <td class="cc e2 cell-1-1">CC-1</td>
+                    <td class="mm e3 cell-1-2">MM-3</td>
+                    <td class="dd e4 cell-1-3">DD+3</td>
+                    <td class="sum-row sum-row-1">=</td>
                 </tr>
                 <tr>
-                    <td class="cc g1">CC+1</td>
-                    <td class="yy g2">YY-1</td>        
-                    <td class="dd g3">DD+1</td>
-                    <td class="mm g4">MM-1</td>
+                    <td class="mm f1 cell-2-0">MM-2</td>
+                    <td class="dd f2 cell-2-1">DD+2</td>
+                    <td class="yy f3 cell-2-2">YY+2</td>
+                    <td class="cc f4 cell-2-3">CC-2</td>
+                    <td class="sum-row sum-row-2">=</td>
+                </tr>
+                <tr>
+                    <td class="cc g1 cell-3-0">CC+1</td>
+                    <td class="yy g2 cell-3-1">YY-1</td>
+                    <td class="dd g3 cell-3-2">DD+1</td>
+                    <td class="mm g4 cell-3-3">MM-1</td>
+                    <td class="sum-row sum-row-3">=</td>
+                </tr>
+                <tr>
+                    <td class="sum-col sum-col-0">=</td>
+                    <td class="sum-col sum-col-1">=</td>
+                    <td class="sum-col sum-col-2">=</td>
+                    <td class="sum-col sum-col-3">=</td>
+                    <td class="sum-total">=</td>
                 </tr>
             </table>
         </div>
